@@ -16,6 +16,7 @@ namespace
     constexpr bn::fixed_point dolphin_start_pos = {-100, -20};
     constexpr bn::fixed_point swimmer_start_pos = {-120, 30};
     constexpr bn::fixed_point obstacle_start_pos = {0, 35};
+    constexpr int min_victory_x = 150;
     
 }
 
@@ -58,7 +59,7 @@ namespace aab
      * The instructions given to the player at the beginning of the microgame.
      *
      * Must be <= 16 characters long
-     * TODO: SWITCH TITLE & FIND A BETTER WAY TO SHOW MOVEMENT. POSSIBLY ADDING NEW SPRITES FROM WAVE 7
+     * TODO: POSSIBLY ADDING NEW SPRITES FROM WAVE 7
      */
     bn::string<16> aab_game::title() const
     {
@@ -78,11 +79,11 @@ namespace aab
 
     bn::fixed aab_game::recommended_dolphin_speed(mj::difficulty_level difficulty) {
     if(difficulty == mj::difficulty_level::EASY) {
-        return easy_dolphin_speed;
+        return _easy_dolphin_speed;
     } else if (difficulty == mj::difficulty_level::NORMAL) {
-        return normal_dolphin_speed;
+        return _normal_dolphin_speed;
     } 
-    return hard_dolphin_speed;
+    return _hard_dolphin_speed;
     }
 
     /**
@@ -130,7 +131,7 @@ namespace aab
      */
     bool aab_game::victory() const
     {
-        return _swimmer.x() > _dolphin.x() && (_swimmer.x() > finish_line_x);
+        return _swimmer.x() > _dolphin.x() && (_swimmer.x() > _finish_line_x);
     }
 
     /**
