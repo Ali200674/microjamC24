@@ -118,7 +118,7 @@ namespace aab
         _camera.set_position(_swimmer.x(), 0);
 
         // Creates a game result indicating whether the game is finished and whether the title should be hidden early
-        mj::game_result result(victory(), false);
+        mj::game_result result(victory(), true);
         return result;
     }
     
@@ -130,7 +130,15 @@ namespace aab
      */
     bool aab_game::victory() const
     {
-        return _swimmer.x() > _dolphin.x() && (_swimmer.x() > _finish_line_x);
+        //returns true if swimmer outswam the dolphin and crossed the finish line
+        if(_swimmer.x() > _dolphin.x() && (_swimmer.x() > _finish_line_x)){
+            return true;
+        }
+        else if (_swimmer.x() < _dolphin.x() && (_dolphin.x() > _finish_line_x)){
+            return false;
+        }
+        //any other edge case like ties, just return false.
+        return false;
     }
 
     /**
