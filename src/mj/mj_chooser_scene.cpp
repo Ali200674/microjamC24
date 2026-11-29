@@ -11,7 +11,6 @@
 #include <bn_keypad.h>
 #include <bn_fixed_point.h>
 // Tutor debug
-#include "bn_sprite_items_mj_small_astro.h"
 #include "bn_sprite_items_mj_diver.h"
 
 namespace mj {

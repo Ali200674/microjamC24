@@ -12,7 +12,6 @@
 #include "mj/mj_title_backdrop_1.h"
 
 #include "bn_sound_items.h"
-#include "bn_sprite_items_mj_small_astro.h"
 #include "bn_sprite_items_mj_diver.h"
 
 namespace mj
