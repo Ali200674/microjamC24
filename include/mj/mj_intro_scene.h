@@ -6,6 +6,7 @@
 #include "bn_sprite_palettes_actions.h"
 #include "bn_sprite_ptr.h"
 #include "bn_vector.h"
+#include "bn_regular_bg_animate_actions.h"
 
 #include "mj_scene.h"
 
@@ -25,8 +26,9 @@ public:
 private:
     bn::bg_palettes_fade_to_action _bg_fade_action;
     bn::sprite_palettes_fade_to_action _sprite_fade_action;
-    bn::regular_bg_ptr _backdrop;
+    //bn::regular_bg_ptr _backdrop;
     bn::regular_bg_ptr _butano;
+    bn::regular_bg_animate_action<9> _animation;
     bn::vector<bn::sprite_ptr, 20> _text_sprites;
     int _counter = 60 * 4;
     bool _update_butano = false;
