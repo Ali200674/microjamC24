@@ -16,6 +16,7 @@ namespace
     constexpr bn::fixed_point dolphin_start_pos = {-100, -20};
     constexpr bn::fixed_point swimmer_start_pos = {-120, 30};
     constexpr bn::fixed_point obstacle_start_pos = {0, 35};
+    constexpr bn::fixed_point button_start_pos = {-120,-50};
     constexpr int min_victory_x = 150;
     
 }
@@ -42,7 +43,7 @@ namespace aab
                                                                                                            _dolphin(Dolphin({dolphin_start_pos}, recommended_dolphin_speed(recommended_difficulty_level(completed_games, data)))),
                                                                                                            _swimmer(Swimmer({swimmer_start_pos})),
                                                                                                            _obstacle(Obstacle(bn::sprite_items::aab_log, bn::sprite_items::aab_rock, obstacle_amount(recommended_difficulty_level(completed_games, data)), data.random)),
-                                                                                                           _button(Button({-120,-50})),
+                                                                                                           _button(Button({button_start_pos})),
                                                                                                            _background(bn::regular_bg_items::aab_oceanbg.create_bg()),
                                                                                                            _camera(bn::camera_ptr::create(0, 0)),
                                                                                                            _slow_timer(0)
