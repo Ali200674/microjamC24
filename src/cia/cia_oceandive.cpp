@@ -67,6 +67,8 @@ namespace cia
 
         // start the wave sound
         play_sound(bn::sound_items::cia_wave, completed_game, data);
+
+        // Start the background music
         play_sound(bn::sound_items::cia_background_music, completed_game, data);
     }
 
@@ -101,6 +103,7 @@ namespace cia
             s.update(_player);
 
             // If the player intersects with the shark, the player loses.
+            // And play shark bite sound
             if (_player.rect().intersects(s.rect()))
             {
                 play_sound(bn::sound_items::cia_shark_bite, _completedGames, data);
