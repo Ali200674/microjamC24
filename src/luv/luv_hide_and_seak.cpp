@@ -75,6 +75,11 @@ namespace luv
                 timer = 0;
             }
         }
+
+        if(_player.get_bounding_box().intersects(_anemone.get_bounding_box())){
+            bn::sound_items::luv_ding.play();
+        }
+        
         return result;
     };
 
@@ -99,6 +104,7 @@ namespace luv
 
     bool luv_hide_and_seak::reached_safety(luv_player player, luv_anemone anemone) const
     {
+        
         return player.get_bounding_box().intersects(anemone.get_bounding_box());
     }
 
