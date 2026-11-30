@@ -1,6 +1,5 @@
 #include <bn_string_view.h>
 #include <bn_string.h>
-#include <bn_log.h>
 
 #include "ugb/ugb_entity_manager.h"
 #include "ugb/ugb_fish_food.h"
@@ -75,7 +74,6 @@ namespace ugb {
         // Spawn hooks
         remaining = _state.hook_count;
         per_quadrant = (remaining + 3) / 4;
-        BN_LOG(per_quadrant);
         to_spawn = 0;
         for (int quadrant = 0; quadrant < 4; quadrant++) {
             if (remaining == 0) {
