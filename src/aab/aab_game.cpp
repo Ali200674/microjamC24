@@ -4,6 +4,10 @@
 #include "bn_regular_bg_items_aab_oceanbg.h"
 #include "bn_sprite_items_aab_log.h"
 #include "bn_sprite_items_aab_rock.h"
+#include "bn_sprite_items_aab_rock.h"
+
+#include "bn_sound_items.h"
+#include "bn_sound_item.h"
 
 // String arrays for the credits can go in an anonymous namespace
 namespace
@@ -11,7 +15,7 @@ namespace
     constexpr bn::string_view code_credits[] = {"Basil Paija Pun", "Arshdeep Singh"};
     constexpr bn::string_view graphics_credits[] = {"Basil Paija Pun", "Arshdeep Singh"};
     constexpr bn::string_view sfx_credits[] = {""};
-    constexpr bn::string_view music_credits[] = {""};
+    constexpr bn::string_view music_credits[] = {"Zane Little Music"};
 
     constexpr bn::fixed_point dolphin_start_pos = {-100, -20};
     constexpr bn::fixed_point swimmer_start_pos = {-120, 30};
@@ -48,6 +52,9 @@ namespace aab
                                                                                                            _camera(bn::camera_ptr::create(0, 0)),
                                                                                                            _slow_timer(0)
     {
+        //play bg music!
+        play_sound(bn::sound_items::aab_bg_music_reduced, completed_games, data);
+
         //Attach camera to spites once upon creation
         _dolphin.set_camera(_camera);
         _swimmer.set_camera(_camera);
