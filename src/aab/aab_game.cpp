@@ -53,7 +53,7 @@ namespace aab
                                                                                                            _slow_timer(0)
     {
         //play bg music!
-        play_sound(bn::sound_items::aab_bg_music_reduced, completed_games, data);
+        play_sound(bn::sound_items::aab_bg_music, completed_games, data);
 
         //Attach camera to spites once upon creation
         _dolphin.set_camera(_camera);
