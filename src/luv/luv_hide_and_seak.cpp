@@ -26,8 +26,8 @@ namespace luv
         _player(PLAYER_SPAWN, PLAYER_SPEED),
         _anemone({data.random.get_fixed(SEA_FLOOR_MIN_X, SEA_FLOOR_MAX_X),
         data.random.get_fixed(SEA_FLOOR_MIN_Y, SEA_FLOOR_MAX_Y)}),
-        timer(),
-        _background(bn::regular_bg_items::luv_seafloor.create_bg(0, 0))
+        _background(bn::regular_bg_items::luv_seafloor.create_bg(0, 0)),
+        timer()
     {
         play_sound(bn::sound_items::luv_bgm, completed_games, data);
         for (int i = 0; i < _recommended_trap_spawn(recommended_difficulty_level(completed_games, data)); i++)
