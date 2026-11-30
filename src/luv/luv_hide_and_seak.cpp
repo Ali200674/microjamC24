@@ -9,8 +9,8 @@ namespace
 {
     constexpr bn::string_view code_credits[] = {"Corey Brown", "Russell Fisher"};
     constexpr bn::string_view graphics_credits[] = {"Corey Brown", "Russell Fisher"};
-    constexpr bn::string_view sfx_credits[] = {""};
-    constexpr bn::string_view music_credits[] = {""};
+    constexpr bn::string_view sfx_credits[] = {"Pleasing bell effect by Spring Spring"};
+    constexpr bn::string_view music_credits[] = {"Napping on a Cloud by chongusbongus"};
 }
 
 // Macros used to add game to game list
