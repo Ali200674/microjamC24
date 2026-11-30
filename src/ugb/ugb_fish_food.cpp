@@ -1,5 +1,6 @@
 #include <bn_string_view.h>
 #include <bn_string.h>
+#include <bn_log.h>
 
 #include "ugb/ugb_entity_manager.h"
 #include "ugb/ugb_fish_food.h"
@@ -50,21 +51,48 @@ namespace ugb {
 
         // Spawn food
         bn::fixed_point spawn_location;
-        for (int i = 0; i < _state.required_score; i++) {
-            spawn_location = get_safe_spawn_loc(data.random, _state);
-            if (spawn_location.x() == constants::MAX_X) {
-                continue; // Couldn't find a safe location
+        int remaining = _state.required_score; // Amount of food to spawn in total
+        int per_quadrant = (remaining + 3) / 4; // Amount of food that should spawn per quadrant (rounded up)
+        int to_spawn = 0; // Amount of food to spawn in this quadrant
+        for (int quadrant = 0; quadrant < 4; quadrant++) {
+            if (remaining == 0) {
+                break;
+            } else if (remaining < per_quadrant) { // Spawn the remaining food in this quadrant
+                to_spawn = remaining;
+            } else {
+                to_spawn = per_quadrant;
             }
-            _state.food.emplace_back(spawn_location);
+            for (int spawned = 1; spawned <= to_spawn; spawned++) {
+                remaining--;
+                spawn_location = get_safe_spawn_loc(data.random, _state, constants::spawn::SCREEN_QUADRANTS[quadrant][0], constants::spawn::SCREEN_QUADRANTS[quadrant][1]);
+                if (spawn_location.x() == constants::MAX_X) {
+                    continue; // Couldn't find a safe location
+                }
+                _state.food.emplace_back(spawn_location);
+            }
         }
+
         // Spawn hooks
-        // Add one hook on each side before adding the next pair
-
-        for (int i = 0; i < _state.hook_count; i++) {
-            bn::fixed start_y = data.random.get_unbiased_int(constants::hook::MIN_Y, constants::hook::MAX_Y);
-
-            bn::fixed_point hook_position(constants::hook::X_POSITIONS[i], start_y);
-            _state.hooks.emplace_back(hook_position, constants::difficulty::HOOK_SPEED[difficulty_ind]);
+        remaining = _state.hook_count;
+        per_quadrant = (remaining + 3) / 4;
+        BN_LOG(per_quadrant);
+        to_spawn = 0;
+        for (int quadrant = 0; quadrant < 4; quadrant++) {
+            if (remaining == 0) {
+                break;
+            } else if (remaining < per_quadrant) {
+                to_spawn = remaining;
+            } else {
+                to_spawn = per_quadrant;
+            }
+            for (int spawned = 1; spawned <= to_spawn; spawned++) {
+                remaining--;
+                spawn_location = get_safe_spawn_loc(data.random, _state, constants::spawn::SCREEN_QUADRANTS[quadrant][0], constants::spawn::SCREEN_QUADRANTS[quadrant][1]);
+                if (spawn_location.x() == constants::MAX_X) {
+                    continue; // Couldn't find a safe location
+                }
+                _state.hooks.emplace_back(spawn_location, constants::difficulty::HOOK_SPEED[difficulty_ind]);
+            }
         }
 
     }
