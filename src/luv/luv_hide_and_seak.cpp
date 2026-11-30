@@ -2,7 +2,7 @@
 #include "mj/mj_game_list.h"
 #include "bn_regular_bg_items_luv_seafloor.h"
 #include "luv/luv_methods.h"
-#include "bn_log.h"
+#include "bn_sound_items.h"
 
 // String arrays for the credits can go in an anonymous namespace
 namespace
@@ -26,9 +26,10 @@ namespace luv
         _player(PLAYER_SPAWN, PLAYER_SPEED),
         _anemone({data.random.get_fixed(SEA_FLOOR_MIN_X, SEA_FLOOR_MAX_X),
         data.random.get_fixed(SEA_FLOOR_MIN_Y, SEA_FLOOR_MAX_Y)}),
-        _background(bn::regular_bg_items::luv_seafloor.create_bg(0, 0)),
-        timer()
+        timer(),
+        _background(bn::regular_bg_items::luv_seafloor.create_bg(0, 0))
     {
+        play_sound(bn::sound_items::luv_bgm, completed_games, data);
         for (int i = 0; i < _recommended_trap_spawn(recommended_difficulty_level(completed_games, data)); i++)
         {
             _traps.push_back(luv_trap({data.random.get_fixed(MIN_X, MAX_X), data.random.get_fixed(TRAP_MIN_Y, TRAP_MAX_Y)}));
