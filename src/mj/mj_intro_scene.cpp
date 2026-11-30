@@ -9,7 +9,7 @@
 #include "mj/mj_core.h"
 #include "mj/mj_scene_type.h"
 
-#include "bn_regular_bg_items_mj2_intro_backdrop2.h"
+#include "bn_regular_bg_items_mj2_intro_backdrop.h"
 
 namespace mj
 {
@@ -32,8 +32,8 @@ namespace
 intro_scene::intro_scene(core& core) :
     _bg_fade_action(_create_bg_fade_action()),
     _sprite_fade_action(_create_sprite_fade_action()),
-    _butano(bn::regular_bg_items::mj2_intro_backdrop2.create_bg(0, 0)),
-    _animation(bn::create_regular_bg_animate_action_forever(_butano, 2, bn::regular_bg_items::mj2_intro_backdrop2.map_item(), 0, 1, 2, 3, 4, 5, 6, 7, 8))
+    _backdrop(bn::regular_bg_items::mj2_intro_backdrop.create_bg(0, 0)),
+    _backdrop_animation(bn::create_regular_bg_animate_action_forever(_backdrop, 5, bn::regular_bg_items::mj2_intro_backdrop.map_item(), 0, 1, 2, 3, 4, 5, 6, 7, 8))
 {
 
     bn::string<32> middle_text("BUTANO ");
@@ -54,13 +54,8 @@ intro_scene::intro_scene(core& core) :
 bn::optional<scene_type> intro_scene::update()
 {
     bn::optional<scene_type> result;
-    _update_butano = ! _update_butano;
 
-    if(_update_butano)
-    {
-        //animation goes here
-        _animation.update();
-    }
+     _backdrop_animation.update();
 
     if(! _bg_fade_action.done())
     {
