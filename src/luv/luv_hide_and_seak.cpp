@@ -76,10 +76,10 @@ namespace luv
             }
         }
 
-        if(_player.get_bounding_box().intersects(_anemone.get_bounding_box())){
+        if(reached_safety(_player, _anemone)){
             bn::sound_items::luv_ding.play();
         }
-        
+
         return result;
     };
 
