@@ -6,7 +6,10 @@
 #include "bn_sprite_animate_actions.h"  
 #include <bn_random.h>
 
+#include "bn_sound_items.h"
 #include "bn_regular_bg_items_mck_ocean_background.h"
+
+
 
 #include "mj/mj_game_list.h"
 #include "mck/mck_bounds.h"
@@ -34,11 +37,14 @@ namespace mck {
         _enemy_speed(enemy_speed(recommended_difficulty_level(completed_games, data))),
         _wave_size(wave_size(recommended_difficulty_level(completed_games, data))),
         _background(bn::regular_bg_items::mck_ocean_background.create_bg())
+        
+        
     {
         _enemies.clear(); // clear the enemies array to make sure it is not overfilled during gameplay
         for (int i = 0; i < _wave_size; i++) { // add enemies to the vector based on difficulty
             _enemies.push_back(enemy(_enemy_speed, data.random));
         }
+        play_sound(bn::sound_items::mck_underwater, completed_games, data);
     }
 
     bn::string<16> mck_shark_dodge::title() const {
