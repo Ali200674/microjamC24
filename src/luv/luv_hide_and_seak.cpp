@@ -34,6 +34,7 @@ namespace luv
         {
             _traps.push_back(luv_trap({data.random.get_fixed(MIN_X, MAX_X), data.random.get_fixed(TRAP_MIN_Y, TRAP_MAX_Y)}));
         }
+        
     }
 
     bn::string<16> luv_hide_and_seak::title() const
