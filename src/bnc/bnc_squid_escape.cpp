@@ -7,12 +7,9 @@
 #include "bnc/bnc_squid.h"
 #include "bnc/bnc_whale.h"
 #include <bn_log.h>
-<<<<<<< HEAD
 #include "bn_sound_items.h"
-=======
 
 #include "bn_regular_bg_items_bnc_ocean_bg.h"
->>>>>>> d2dea837c363d195786daf4a65615ef74b4107b4
 
 
 
