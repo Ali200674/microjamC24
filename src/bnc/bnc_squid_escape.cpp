@@ -7,12 +7,8 @@
 #include "bnc/bnc_squid.h"
 #include "bnc/bnc_whale.h"
 #include <bn_log.h>
-<<<<<<< HEAD
 #include "bn_sound_items.h"
-=======
-
 #include "bn_regular_bg_items_bnc_ocean_bg.h"
->>>>>>> d2dea837c363d195786daf4a65615ef74b4107b4
 
 
 
@@ -49,6 +45,8 @@ namespace bnc
         const mj::game_data& data) : mj::game("bnc"), 
         _squid(bn::fixed_point(X_START, Y_START), SPEED),
         _background(bn::regular_bg_items::bnc_ocean_bg.create_bg())    {
+
+        // play_sound(bn::sound_items::bnc_music, completed_games, data);
 
         for(int i = 0; i <_whale_increase(recommended_difficulty_level(completed_games, data)); i++) {
             _whale_vector.push_back(Whale(
