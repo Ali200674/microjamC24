@@ -32,17 +32,20 @@ namespace bar
 
         void update_lower_right(bar_coin &coins);
 
+        bool is_hit() const;
+
+        void set_hit(bool condition);
+
+        void update_animation();
+
+        void restart_animation();
+
     private:
         // The sprite to display the player
         bn::sprite_ptr _sprite;
-        bn::sprite_animate_action<4> _sprite_action;
+        bn::sprite_animate_action<9> _player_animation;
         bn::size _size;
         bn::rect _bounding_box;
-
-        /**
-         * Reads from the d-pad and sets direction sprites is pointing.
-         * Regardless of direction, updates the sprite animation action.
-         */
-        void _update_animation();
+        bool _hit;
     };
 }

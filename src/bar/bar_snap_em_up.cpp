@@ -41,6 +41,7 @@ namespace bar
                                                                                                                       kraken_animation(bn::create_sprite_animate_action_forever(_kraken, 10, bn::sprite_items::bar_kraken.tiles_item(), 0, 1, 2, 1, 0))
    {
       game_timer = 0;
+      animation_timer = 0;
       coin_hit_count = 0;
       kraken_lives = 3;
       coin_target_reached = false;
@@ -66,15 +67,15 @@ namespace bar
    {
       if (difficulty == mj::difficulty_level::EASY)
       {
-         return 2;
+         return 1.2;
       }
       else if (difficulty == mj::difficulty_level::NORMAL)
       {
-         return 2.5;
+         return 1.8;
       }
       else if (difficulty == mj::difficulty_level::HARD)
       {
-         return 3.2;
+         return 2.4;
       }
       return 1;
    }
@@ -83,24 +84,24 @@ namespace bar
    {
       if (difficulty == mj::difficulty_level::EASY)
       {
-         return 35;
+         return 17;
       }
       else if (difficulty == mj::difficulty_level::NORMAL)
       {
-         return 28;
+         return 15;
       }
-      return 19;
+      return 18;
    }
 
    int bar_snap_em_up::_recommended_target_count(mj::difficulty_level difficulty)
    {
       if (difficulty == mj::difficulty_level::EASY)
       {
-         return 5;
+         return 4;
       }
       else if (difficulty == mj::difficulty_level::NORMAL)
       {
-         return 7;
+         return 6;
       }
       return 10;
    }
@@ -113,6 +114,18 @@ namespace bar
          coin.update();
          _player_arms[0].update_lower_left(coin);
          _player_arms[1].update_lower_right(coin);
+      }
+
+      for (bar_player &player : _player_arms) {
+         if (player.is_hit()) {
+            player.update_animation();
+            animation_timer++;
+         }
+         if (animation_timer >= 18) {
+            player.set_hit(false);
+            player.restart_animation();
+            animation_timer = 0;
+         }
       }
 
       for (int i = _coins.size() - 1; i >= 0; i--)
