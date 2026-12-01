@@ -117,6 +117,14 @@ mj::game_result bnc_squid_escape::play([[maybe_unused]] const mj::game_data& dat
             //update the vector to move upwards randomly
             _bubble_vector[i].update();
         }
+
+        _bubble_timer--;
+
+        if(_bubble_timer == 0){
+        bn::sound_items::bnc_bubble.play();
+            _bubble_timer = 60;
+        }
+
         //add another boolean for individual sharks
         bool _caught_squid = false;
         

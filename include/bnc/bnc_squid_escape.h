@@ -1,6 +1,7 @@
 #pragma once 
 
 #include <bn_regular_bg_ptr.h>
+#include "bn_sound_items.h"
 
 #include "mj/mj_game.h"
 #include "bnc/bnc_squid.h"
@@ -93,5 +94,8 @@ namespace bnc {
 
         //timer that will indicate when the game starts
         int timer;
+
+        //timer for bubble sounds
+        int _bubble_timer = 60;
     };
 }
