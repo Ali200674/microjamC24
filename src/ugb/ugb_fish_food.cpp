@@ -53,6 +53,7 @@ namespace ugb {
         int remaining = _state.required_score; // Amount of food to spawn in total
         int per_quadrant = (remaining + 3) / 4; // Amount of food that should spawn per quadrant (rounded up)
         int to_spawn = 0; // Amount of food to spawn in this quadrant
+        // TODO: move most of this to a function?
         for (int quadrant = 0; quadrant < 4; quadrant++) {
             if (remaining == 0) {
                 break;
@@ -92,7 +93,6 @@ namespace ugb {
                 _state.hooks.emplace_back(spawn_location, constants::difficulty::HOOK_SPEED[difficulty_ind]);
             }
         }
-
     }
 
     void ugb_fish_food::update_score(const bn::sprite_text_generator& text_generator) {
