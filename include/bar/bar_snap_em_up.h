@@ -48,7 +48,6 @@ namespace bar
         int completed_games_global;
         int game_timer;
         int animation_timer;
-        int kraken_lives;
         bool coin_target_reached;
     };
 }

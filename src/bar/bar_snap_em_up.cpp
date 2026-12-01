@@ -32,18 +32,18 @@ namespace bar
    static constexpr bn::fixed coin_position_y = CEILING;
    static constexpr bn::size coin_size = {8, 8};
 
-   bar_snap_em_up::bar_snap_em_up([[maybe_unused]] int completed_games, [[maybe_unused]] const mj::game_data &data) : mj::game("bar"),
-                                                                                                                      _player_arms(),
-                                                                                                                      _coins(),
-                                                                                                                      _background(bn::regular_bg_items::bar_ocean.create_bg()),
-                                                                                                                      _kraken(bn::sprite_items::bar_kraken.create_sprite(0, FLOOR - 15)),
-                                                                                                                      rng(data.random),
-                                                                                                                      kraken_animation(bn::create_sprite_animate_action_forever(_kraken, 10, bn::sprite_items::bar_kraken.tiles_item(), 0, 1, 2, 1, 0))
+   bar_snap_em_up::bar_snap_em_up([[maybe_unused]] int completed_games, [[maybe_unused]] const mj::game_data &data)
+       : mj::game("bar"),
+         _player_arms(),
+         _coins(),
+         _background(bn::regular_bg_items::bar_ocean.create_bg()),
+         _kraken(bn::sprite_items::bar_kraken.create_sprite(0, FLOOR - 15)),
+         rng(data.random),
+         kraken_animation(bn::create_sprite_animate_action_forever(_kraken, 10, bn::sprite_items::bar_kraken.tiles_item(), 0, 1, 2, 1, 0))
    {
       game_timer = 0;
       animation_timer = 0;
       coin_hit_count = 0;
-      kraken_lives = 3;
       coin_target_reached = false;
       completed_games_global = completed_games;
 
@@ -116,12 +116,15 @@ namespace bar
          _player_arms[1].update_lower_right(coin);
       }
 
-      for (bar_player &player : _player_arms) {
-         if (player.is_hit()) {
+      for (bar_player &player : _player_arms)
+      {
+         if (player.is_hit())
+         {
             player.update_animation();
             animation_timer++;
          }
-         if (animation_timer >= 18) {
+         if (animation_timer >= 18)
+         {
             player.set_hit(false);
             player.restart_animation();
             animation_timer = 0;
@@ -138,7 +141,6 @@ namespace bar
          if (_coins[i].get_sprite().y() >= FLOOR)
          {
             _coins.erase(_coins.begin() + i);
-            // kraken_lives--;
          }
       }
 
