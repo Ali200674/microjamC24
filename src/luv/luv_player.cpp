@@ -25,6 +25,7 @@ namespace luv
     {
         _update_position();
 
+        // Update the player fish's animamtion when using the keypad
         if (bn::keypad::any_held())
         {
             _update_animation();
