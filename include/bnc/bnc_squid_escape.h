@@ -99,6 +99,6 @@ namespace bnc {
         int _bubble_timer = 60;
 
         //timer for whales before chasing
-        int _whale_timer = 60;
+        int _whale_timer = 50;
     };
 }
