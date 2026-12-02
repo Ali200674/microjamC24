@@ -46,7 +46,7 @@ namespace bnc
         _squid(bn::fixed_point(X_START, Y_START), SPEED),
         _background(bn::regular_bg_items::bnc_ocean_bg.create_bg())    {
 
-        // play_sound(bn::sound_items::bnc_music, completed_games, data);
+        play_sound(bn::sound_items::bnc_music, completed_games, data);
 
         for(int i = 0; i <_whale_increase(recommended_difficulty_level(completed_games, data)); i++) {
             _whale_vector.push_back(Whale(
