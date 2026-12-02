@@ -71,7 +71,7 @@ namespace luv
         bool reached_safety(luv_player _player, luv_anemone _anemone) const;
 
     private:
-        static constexpr int MAX_TRAPS = 6;
+        static constexpr int MAX_TRAPS = 10;
         static constexpr bn::fixed_point PLAYER_SPAWN = {20, -60};
         static constexpr bn::fixed PLAYER_SPEED = 2;
         static constexpr bn::fixed SEA_FLOOR_MIN_X = -110;

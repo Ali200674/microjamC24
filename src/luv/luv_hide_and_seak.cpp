@@ -97,9 +97,9 @@ namespace luv
         }
         else if (difficulty == mj::difficulty_level::NORMAL)
         {
-            return 4;
+            return 6;
         }
-        return 6;
+        return 10;
     }
 
     bool luv_hide_and_seak::reached_safety(luv_player player, luv_anemone anemone) const
