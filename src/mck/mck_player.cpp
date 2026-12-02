@@ -28,6 +28,7 @@ player::player(bn::fixed_point starting_position, bn::fixed speed) :
 void player::update() {
     _update_position();
     _fish_animation();
+    _player_sound_effect();
     
     // Border
     if (_sprite.y() < MIN_Y){
@@ -81,6 +82,12 @@ void mck::player::_fish_animation(){
     }
 
     _animation.update();
+}
+
+void mck::player::_player_sound_effect(){
+    if(bn::keypad::left_pressed() || bn::keypad::right_pressed() || bn::keypad::up_pressed() || bn::keypad::down_pressed()){
+        bn::sound_items::mck_bubbles.play();
+    }
 }
 
 }
