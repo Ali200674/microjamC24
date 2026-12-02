@@ -135,7 +135,7 @@ namespace bar
       }
       else if (difficulty == mj::difficulty_level::NORMAL)
       {
-         return 6;
+         return 7;
       }
       return 10;
    }
@@ -169,7 +169,7 @@ namespace bar
 
          // Player animation is 18 frames long. When 18 frames has passed,
          // we stop updating the player sprite's animation frames.
-         if (animation_timer >= 18)
+         if (animation_timer >= 9)
          {
             player.set_hit(false);
             player.restart_animation(); // Resets player animation back to the first frame to avoid graphical glitches
