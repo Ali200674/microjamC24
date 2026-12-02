@@ -19,9 +19,7 @@ namespace
     constexpr bn::fixed_point dolphin_start_pos = {-100, -20};
     constexpr bn::fixed_point swimmer_start_pos = {-120, 30};
     constexpr bn::fixed_point obstacle_start_pos = {0, 35};
-    constexpr bn::fixed_point button_start_pos = {0,-60};
-    constexpr int min_victory_x = 150;
-    
+    constexpr bn::fixed_point button_start_pos = {0,-60};    
 }
 
 // Macros used to add game to game list
