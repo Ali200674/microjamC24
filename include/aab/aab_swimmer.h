@@ -3,6 +3,7 @@
 #include <bn_fixed_point.h>
 #include <bn_sprite_ptr.h>
 #include <bn_sprite_animate_actions.h>
+#include "bn_optional.h"
 
 namespace aab
 {
@@ -27,8 +28,8 @@ namespace aab
 
     private:
         bn::sprite_ptr _sprite;
-        bn::sprite_ptr _up_arrow;
-        bn::sprite_ptr _down_arrow;
+        bn::optional<bn::sprite_ptr> _up_arrow;
+        bn::optional<bn::sprite_ptr> _down_arrow;
         bn::sprite_animate_action<4> _animate;
 
         static constexpr int _swimmer_min_height = 10;
