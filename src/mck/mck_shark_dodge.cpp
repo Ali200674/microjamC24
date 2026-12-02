@@ -36,9 +36,9 @@ namespace mck {
         _background(bn::regular_bg_items::mck_ocean_background.create_bg())
     {
         _enemies.clear(); // clear the enemies array to make sure it is not overfilled during gameplay
-        for (int i = 0; i < _wave_size; i++) { // add enemies to the vector based on difficulty
-            _enemies.push_back(enemy(_enemy_speed, data.random));
-        }
+        // for (int i = 0; i < _wave_size; i++) { // add enemies to the vector based on difficulty
+        //     _enemies.push_back(enemy(_enemy_speed, data.random));
+        // }
     }
 
     bn::string<16> mck_shark_dodge::title() const {
@@ -79,7 +79,7 @@ namespace mck {
 
         if (!_hit) { // proceed only if player has not lost
             _timer++;
-            if (_timer % WAVE_INTERVAL_FRAMES == 0) { // every 50 frames, make _wave_size more sharks
+            if (_timer % WAVE_INTERVAL_FRAMES == 25) { // every WAVE_INTERVAL_FRAMES, make _wave_size more sharks
                 for (int i = 0; i < _wave_size; i++) {
                     _enemies.push_back(enemy(_enemy_speed, data.random));
                 }
