@@ -76,10 +76,10 @@ namespace luv
         static constexpr bn::fixed PLAYER_SPEED = 2;
         static constexpr bn::fixed SEA_FLOOR_MIN_X = -110;
         static constexpr bn::fixed SEA_FLOOR_MAX_X = 110;
-        static constexpr bn::fixed SEA_FLOOR_MIN_Y = 10;
-        static constexpr bn::fixed SEA_FLOOR_MAX_Y = MAX_Y - 20;
+        static constexpr bn::fixed SEA_FLOOR_MIN_Y = 15;
+        static constexpr bn::fixed SEA_FLOOR_MAX_Y = MAX_Y - 25;
         static constexpr bn::fixed TRAP_MIN_Y = 5;
-        static constexpr bn::fixed TRAP_MAX_Y = 30;
+        static constexpr bn::fixed TRAP_MAX_Y = 10;
         static constexpr int TRAP_UP = 120;
         static constexpr int MAX_TIMER = 240;
         luv_player _player;
