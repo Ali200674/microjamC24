@@ -4,7 +4,6 @@
 #include "bn_regular_bg_items_aab_oceanbg.h"
 #include "bn_sprite_items_aab_log.h"
 #include "bn_sprite_items_aab_rock.h"
-#include "bn_sprite_items_aab_rock.h"
 
 #include "bn_sound_items.h"
 #include "bn_sound_item.h"
