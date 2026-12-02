@@ -62,36 +62,7 @@ namespace mck {
         }
     }
 
-    bn::rect player::hitbox() const {
-        return bn::rect(_sprite.x().integer(), _sprite.y().integer(), 8, 8);
-    }
-
-    void mck::player::_fish_animation(){
-        if(bn::keypad::left_held()) {
-            _animation = bn::create_sprite_animate_action_forever(_sprite, 8, bn::sprite_items::mck_fish.tiles_item(),2,3);
-        }
-        if(bn::keypad::right_held()) {
-            _animation = bn::create_sprite_animate_action_forever(_sprite, 8, bn::sprite_items::mck_fish.tiles_item(),0,1);
-        }
-        if(bn::keypad::up_held()) {
-            _animation = bn::create_sprite_animate_action_forever(_sprite, 8, bn::sprite_items::mck_fish.tiles_item(),4,5);
-        }
-        if(bn::keypad::down_held()) {
-            _animation = bn::create_sprite_animate_action_forever(_sprite, 8, bn::sprite_items::mck_fish.tiles_item(),6,7);
-        }
-    }
-
-    void mck::player::_player_sound_effect(){
-        if(bn::keypad::left_pressed() || bn::keypad::right_pressed() || bn::keypad::up_pressed() || bn::keypad::down_pressed()){
-            bn::sound_items::mck_bubbles.play();
-        }
-    }
-
-    bn::rect player::hitbox() const {
-        return bn::rect(_sprite.x().integer(), _sprite.y().integer(), 8, 8);
-    }
-
-    void mck::player::_fish_animation(){
+    void mck::player::_fish_animation() {
         if(bn::keypad::left_held()) {
             _animation = bn::create_sprite_animate_action_forever(_sprite, 8, bn::sprite_items::mck_fish.tiles_item(),2,3);
         }
@@ -106,5 +77,15 @@ namespace mck {
         }
 
         _animation.update();
+    }
+
+    void mck::player::_player_sound_effect(){
+        if(bn::keypad::left_pressed() || bn::keypad::right_pressed() || bn::keypad::up_pressed() || bn::keypad::down_pressed()){
+            bn::sound_items::mck_bubbles.play();
+        }
+    }
+
+    bn::rect player::hitbox() const {
+        return bn::rect(_sprite.x().integer(), _sprite.y().integer(), 8, 8);
     }
 }
