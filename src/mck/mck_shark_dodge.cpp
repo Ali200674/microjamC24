@@ -16,18 +16,18 @@
 
 namespace
 {
-    // TODO add names to credits as appropriate
+    
     constexpr bn::string_view code_credits[] = { "Matthew Renner", "Connor Stimpson", "Kevin Flores-Gonzalez" };
     constexpr bn::string_view graphics_credits[] = { "Matthew Renner", "Connor Stimpson", "Kevin Flores-Gonzalez" };
-    //constexpr bn::string_view sfx_credits[] = {};
-    //constexpr bn::string_view music_credits[] = {};
+    constexpr bn::string_view sfx_credits[] = {"jcpmcdonald", "pauliuw"};
+    constexpr bn::string_view music_credits[] = {"Some Weirdo"};
 }
 
 MJ_GAME_LIST_ADD(mck::mck_shark_dodge)
 MJ_GAME_LIST_ADD_CODE_CREDITS(code_credits)
 MJ_GAME_LIST_ADD_GRAPHICS_CREDITS(graphics_credits)
-//MJ_GAME_LIST_ADD_MUSIC_CREDITS(sfx_credits)
-//MJ_GAME_LIST_ADD_SFX_CREDITS(music_credits)
+MJ_GAME_LIST_ADD_SFX_CREDITS(sfx_credits)
+MJ_GAME_LIST_ADD_MUSIC_CREDITS(music_credits)
 
 namespace mck {
     mck_shark_dodge::mck_shark_dodge(int completed_games, const mj::game_data& data):
@@ -70,7 +70,11 @@ namespace mck {
             e.update();
             if(_player.hitbox().intersects(e.hitbox()) ){
                 _hit = true;
+                bn::sound_items::mck_beast_growl_2.play();
                 break; // game has ended: no need to iterate further
+                
+                
+
             }
         }
 
