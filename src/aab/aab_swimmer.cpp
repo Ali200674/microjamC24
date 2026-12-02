@@ -25,55 +25,66 @@ namespace aab
         // Swimmer only moves forward when a is pressed
         if(bn::keypad::a_pressed())
         {
+            if(_button_count <= _tutorial_over_number){
+                _up_arrow.value().set_x(_up_arrow.value().x() + _forward_speed);
+                _down_arrow.value().set_x(_down_arrow.value().x() + _forward_speed);
+            }
             _sprite.set_x(_sprite.x() + _forward_speed);
-            _up_arrow.set_x(_up_arrow.x() + _forward_speed);
-            _down_arrow.set_x(_down_arrow.x() + _forward_speed);
             _button_count++;
         }
         
         // up and down movment via arrow keys
         if(bn::keypad::up_held() && !_buffer)
         {
+            if(_button_count <= _tutorial_over_number){
+                _down_arrow.value().set_y(_down_arrow.value().y() + _move_up);
+                _up_arrow.value().set_y(_up_arrow.value().y() + _move_up);
+                _button_count++;
+            }
             _sprite.set_y(_sprite.y() + _move_up);
-            _up_arrow.set_y(_up_arrow.y() + _move_up);
-            _down_arrow.set_y(_down_arrow.y() + _move_up);
             _buffer = true;
-            _button_count++;
         }
         if(bn::keypad::down_held() && !_buffer)
         {
+            if(_button_count <= _tutorial_over_number){
+                _down_arrow.value().set_y(_down_arrow.value().y() + _move_down);
+                _up_arrow.value().set_y(_up_arrow.value().y() + _move_down);
+                _button_count++;
+            }
             _sprite.set_y(_sprite.y() + _move_down);
-            _up_arrow.set_y(_up_arrow.y() + _move_down);
-            _down_arrow.set_y(_down_arrow.y() + _move_down);
             _buffer = true;
-            _button_count++;
         }
 
         //Bounding box / lane restriction to keep swimmer out of dolphin's lane
         if(_sprite.y() < _swimmer_min_height)
         {
+            if(_button_count <= _tutorial_over_number){
+                _up_arrow.value().set_y(_swimmer_min_height -_arrow_y_offset);
+                _down_arrow.value().set_y(_swimmer_min_height +_arrow_y_offset);
+            }
             _sprite.set_y(_swimmer_min_height);
-            _up_arrow.set_y(_swimmer_min_height -_arrow_y_offset);
-            _down_arrow.set_y(_swimmer_min_height +_arrow_y_offset);
         }
         if(_sprite.y() > _swimmer_max_height)
         {
+            if(_button_count <= _tutorial_over_number){
+                _up_arrow.value().set_y(_swimmer_max_height -_arrow_y_offset);
+                _down_arrow.value().set_y(_swimmer_max_height +_arrow_y_offset);
+            }
             _sprite.set_y(_swimmer_max_height);
-            _up_arrow.set_y(_swimmer_max_height -_arrow_y_offset);
-            _down_arrow.set_y(_swimmer_max_height +_arrow_y_offset);
         }
         //Apply slow-down drag while timer is active
         if(_slow_timer > 0)
         {
+             if(_button_count <= _tutorial_over_number){
+                _up_arrow.value().set_y(_up_arrow.value().y() - _slow_drag);
+                _down_arrow.value().set_y(_down_arrow.value().y() - _slow_drag);
+             }
             _slow_timer--;
             _sprite.set_x(_sprite.x() - _slow_drag);
-            _up_arrow.set_y(_up_arrow.y() - _slow_drag);
-            _down_arrow.set_y(_down_arrow.y() - _slow_drag);
-
         }
         if (_button_count > _tutorial_over_number){
-            _up_arrow.set_visible(false);
-            _down_arrow.set_visible(false);
+            _up_arrow.reset();
+            _down_arrow.reset();
         }
 
         _animate.update();
@@ -94,8 +105,8 @@ namespace aab
 
     //TODO: arrows feel a little ugly, prettify.
     void Swimmer::arrows_set_camera(const bn::camera_ptr& camera){
-        _up_arrow.set_camera(camera);
-        _down_arrow.set_camera(camera);
+        _up_arrow.value().set_camera(camera);
+        _down_arrow.value().set_camera(camera);
     }
 
     bn::fixed Swimmer::x() const{
