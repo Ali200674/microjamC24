@@ -77,7 +77,7 @@ namespace luv
         }
 
         if(reached_safety(_player, _anemone)){
-            bn::sound_items::luv_ding.play();
+            bn::sound_items::luv_ding.play(1);
         }
 
         return result;
