@@ -57,7 +57,7 @@ namespace mck {
                     _animation = bn::create_sprite_animate_action_forever(_sprite, 8, bn::sprite_items::mck_shark.tiles_item(),3,4,5);
                     break;
                 default : // should never happen; if it does, print a warning to console
-                    bn::log(bn:bn::string<68>("Spawning error: random value outside the bounds of switch statement"));
+                    bn::log(bn::string<68>("Spawning error: random value outside the bounds of switch statement"));
                     break;
             }
         }
