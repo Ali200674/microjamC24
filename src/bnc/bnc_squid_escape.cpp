@@ -129,16 +129,22 @@ mj::game_result bnc_squid_escape::play([[maybe_unused]] const mj::game_data& dat
 
         //add another boolean for individual sharks
         bool _caught_squid = false;
-        
-        //add the for loop to loop over enemies
-        for(int i = 0; i< _whale_vector.size(); i++){
-            //update the vector to the players location using the index
-            _whale_vector[i].update(_squid);
 
-            if(_whale_vector[i].get_whale_collision()) {
-                _caught_squid = true;
+        //whale timer to freeze whales before they chase the player
+        if(_whale_timer > 0){
+            _whale_timer--;
+        } else {
+            //add the for loop to loop over enemies
+            for(int i = 0; i< _whale_vector.size(); i++){
+                //update the vector to the players location using the index
+                _whale_vector[i].update(_squid);
+
+                if(_whale_vector[i].get_whale_collision()) {
+                    _caught_squid = true;
+                }
             }
         }
+        
         mj::game_result result(victory() || _caught_squid, false);
         return result;
 }
