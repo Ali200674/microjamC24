@@ -2,6 +2,7 @@
 #include "mj/mj_game_list.h"
 
 #include "bn_regular_bg_items_bar_ocean.h"
+#include "bn_sound_items.h"
 
 // Macros defined as constant variables for very specific coordinates of the screen
 #define FLOOR (80 - 16)
@@ -71,6 +72,9 @@ namespace bar
 
       // The first coin spirte is created here and pushed into a vector
       bar_spawn_coin(_coins, position_left, coin_position_y, _recommended_coin_speed(recommended_difficulty_level(completed_games, data)), coin_size);
+
+      // Background Music jingle that plays on start
+      play_sound(bn::sound_items::bar_drums, completed_games, data);
    }
 
    // Title of the microgame that is displayed when this microgame begins
@@ -182,6 +186,42 @@ namespace bar
          {
             _coins.erase(_coins.begin() + i); // Deletes sprite from vector regardless of position
             coin_hit_count++;
+
+            switch (rng.get_unbiased_int(1, 11))
+            {
+            case 1:
+               bn::sound_items::bar_coin_1.play(0.5);
+               break;
+            case 2:
+               bn::sound_items::bar_coin_2.play(0.5);
+               break;
+            case 3:
+               bn::sound_items::bar_coin_3.play(0.5);
+               break;
+            case 4:
+               bn::sound_items::bar_coin_4.play(0.5);
+               break;
+            case 5:
+               bn::sound_items::bar_coin_5.play(0.5);
+               break;
+            case 6:
+               bn::sound_items::bar_coin_6.play(0.5);
+               break;
+            case 7:
+               bn::sound_items::bar_coin_7.play(0.5);
+               break;
+            case 8:
+               bn::sound_items::bar_coin_8.play(0.5);
+               break;
+            case 9:
+               bn::sound_items::bar_coin_9.play(0.5);
+               break;
+            case 10:
+            default:
+               bn::sound_items::bar_coin_10.play(0.5);
+               break;
+            }
+            rng.update();
          }
          // Or, erases sprites then they hit the floor
          if (_coins[i].get_sprite().y() >= FLOOR)

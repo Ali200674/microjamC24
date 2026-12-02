@@ -10,8 +10,8 @@
 #include "bar/bar_coin.h"
 #include "bar/bar_create_bounding_box.h"
 #include "bar/bar_spawn_coin.h"
-#include "bn_sprite_items_bar_kraken.h"
 #include "bar_constants.h"
+#include "bn_sprite_items_bar_kraken.h"
 
 
 // All game functionality, classes, fields
