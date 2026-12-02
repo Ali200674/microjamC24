@@ -13,7 +13,7 @@ namespace
 {
     constexpr bn::string_view code_credits[] = {"Basil Paija Pun", "Arshdeep Singh"};
     constexpr bn::string_view graphics_credits[] = {"Basil Paija Pun", "Arshdeep Singh"};
-    constexpr bn::string_view sfx_credits[] = {""};
+    constexpr bn::string_view sfx_credits[] = {"Luke.RUSTLTD"};
     constexpr bn::string_view music_credits[] = {"Zane Little Music"};
 
     constexpr bn::fixed_point dolphin_start_pos = {-100, -20};
