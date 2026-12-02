@@ -39,6 +39,7 @@ namespace mck {
         _background(bn::regular_bg_items::mck_ocean_background.create_bg())
     {
         _enemies.clear(); // clear the enemies array to make sure it is not overfilled during gameplay
+        play_sound(bn::sound_items::mck_underwater, completed_games, data);
     }
 
     bn::string<16> mck_shark_dodge::title() const {
