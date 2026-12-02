@@ -12,6 +12,10 @@
 #include "bar/bar_spawn_coin.h"
 #include "bar_constants.h"
 #include "bn_sprite_items_bar_kraken.h"
+#include "bn_sprite_items_bar_lb.h"
+#include "bn_sprite_items_bar_rb.h"
+
+
 
 
 // All game functionality, classes, fields
@@ -39,6 +43,8 @@ namespace bar
         bn::vector<bar_coin, MAX_COINS> _coins;
         bn::regular_bg_ptr _background;
         bn::sprite_ptr _kraken;
+        bn::sprite_ptr _lb;
+        bn::sprite_ptr _rb;
         bn::random &rng;
         bn::sprite_animate_action<5> kraken_animation;
         bn::fixed _recommended_coin_speed(mj::difficulty_level difficulty);

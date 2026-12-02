@@ -12,7 +12,7 @@
 namespace
 {
    constexpr bn::string_view code_credits[] = {"TheArticWinter, crex424"};
-   constexpr bn::string_view graphics_credits[] = {""};
+   constexpr bn::string_view graphics_credits[] = {"crex424"};
    constexpr bn::string_view sfx_credits[] = {""};
    constexpr bn::string_view music_credits[] = {""};
 }
@@ -54,6 +54,9 @@ namespace bar
          _coins(),
          _background(bn::regular_bg_items::bar_ocean.create_bg()),
          _kraken(bn::sprite_items::bar_kraken.create_sprite(0, FLOOR - 15)),
+         _lb(bn::sprite_items::bar_lb.create_sprite(-32, 20 + 15)),
+         _rb(bn::sprite_items::bar_rb.create_sprite(32, 20 + 15)),
+
          rng(data.random),
          kraken_animation(bn::create_sprite_animate_action_forever(_kraken, 10, bn::sprite_items::bar_kraken.tiles_item(), 0, 1, 2, 1, 0))
    {
@@ -74,7 +77,7 @@ namespace bar
       bar_spawn_coin(_coins, position_left, coin_position_y, _recommended_coin_speed(recommended_difficulty_level(completed_games, data)), coin_size);
 
       // Background Music jingle that plays on start
-      play_sound(bn::sound_items::bar_drums, completed_games, data);
+      play_sound(bn::sound_items::bar_curious_theme, completed_games, data);
    }
 
    // Title of the microgame that is displayed when this microgame begins
