@@ -43,13 +43,11 @@ enemy::enemy(bn::fixed speed, bn::random& random) :
                 _xspeed = 0;
                 _yspeed = speed * -1;
                 break;
-            case 3 : // left
+            default : // left, had to make default because of compiler warning
                 _sprite = (bn::sprite_items::mck_shark.create_sprite
                     (bn::fixed_point(MIN_X - SPAWN_MARGIN, random.get_unbiased_int(MIN_Y, MAX_Y + 1))));
                 _xspeed = speed;
                 _yspeed = 0;
-                break;
-            default:
                 break;
         }
     }
