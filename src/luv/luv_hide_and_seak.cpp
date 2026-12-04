@@ -69,11 +69,12 @@ namespace luv
                 lose = true;
                 return mj::game_result(lose, false);
             }
-
-            timer++;
-            if(timer == MAX_TIMER){
-                timer = 0;
-            }
+        }
+        
+        timer++;
+        if (timer == MAX_TIMER)
+        {
+            timer = 0;
         }
 
         if(reached_safety(_player, _anemone)){

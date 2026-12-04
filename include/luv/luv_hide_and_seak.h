@@ -80,8 +80,8 @@ namespace luv
         static constexpr bn::fixed SEA_FLOOR_MAX_Y = MAX_Y - 25;
         static constexpr bn::fixed TRAP_MIN_Y = 5;
         static constexpr bn::fixed TRAP_MAX_Y = 10;
-        static constexpr int TRAP_UP = 120;
-        static constexpr int MAX_TIMER = 240;
+        static constexpr int TRAP_UP = 30;
+        static constexpr int MAX_TIMER = 60;
         luv_player _player;
         luv_anemone _anemone;
         bn::regular_bg_ptr _background;
