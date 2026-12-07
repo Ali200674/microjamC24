@@ -40,8 +40,4 @@ namespace bar
     void bar_player::update_animation() {
         _player_animation.update();
     }
-
-    void bar_player::restart_animation() {
-        _player_animation.set_current_index(0);
-    }
 }

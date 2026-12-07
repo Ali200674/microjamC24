@@ -179,7 +179,6 @@ namespace bar
          if (_animation_timer >= 9)
          {
             player.set_hit(false);
-            player.restart_animation(); // Resets player animation back to the first frame to avoid graphical glitches
             _animation_timer = 0;
          }
       }

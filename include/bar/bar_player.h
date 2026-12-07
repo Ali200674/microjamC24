@@ -53,11 +53,6 @@ namespace bar
          */
         void update_animation();
 
-        /**
-         * Restarts the frames of the sprite back to its original position.
-         */
-        void restart_animation();
-
     private:
         // The sprite to display the player
         bn::sprite_ptr _sprite;
