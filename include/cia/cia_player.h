@@ -36,8 +36,8 @@ namespace cia
 
         /**
          * Used to update the player every frame.
-         */
-        void update();
+        */
+        void update(); 
 
         /**
          * Returns a "box" of the player. Used for when checking if a specific entity overlaps with the player
@@ -61,6 +61,16 @@ namespace cia
         bn::fixed get_y() const;
 
     private:
+        /**
+         * Handles the player movement based on the users input on the d-pad
+         */
+        void _handle_player_movement();
+
+        /**
+         * Keeps the player from going out of the screen
+         */
+        void _stay_within_screen();
+
         // The player sprite
         bn::sprite_ptr _sprite;
 

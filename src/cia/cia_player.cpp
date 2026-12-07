@@ -40,7 +40,14 @@ namespace cia
      */
     void player::update()
     {
+        _handle_player_movement();
+        _stay_within_screen();
+    }
 
+    /**
+     * Method that handles the players movement based on the users input on d-pad
+     */
+    void player::_handle_player_movement() {
         // move the animation to the next frame
         _action.update();
         if (bn::keypad::left_held())
@@ -65,6 +72,19 @@ namespace cia
             // y gets bigger as you go down on the screen
             _sprite.set_y(_sprite.y() + _speed);
         }
+    }
+
+    /**
+     * Method that doesn't let player go out of the screen or bounds
+     */
+    void player::_stay_within_screen() {
+
+        // Keeps the sprite inside of the screen.
+        // If the player moves pasted one of the screen sides, snap it to that side
+        if (_sprite.x() > MAX_X) _sprite.set_x(MAX_X); // Right side
+        if (_sprite.x() < MIN_X) _sprite.set_x(MIN_X); // Left side
+        if (_sprite.y() > MAX_Y) _sprite.set_y(MAX_Y); // Bottom side
+        if (_sprite.y() < MIN_Y) _sprite.set_y(MIN_Y); // Top side
     }
 
     /**
