@@ -45,15 +45,15 @@ namespace bar
         bn::sprite_ptr _kraken;
         bn::sprite_ptr _lb;
         bn::sprite_ptr _rb;
-        bn::random &rng;
-        bn::sprite_animate_action<5> kraken_animation;
+        bn::random &_rng;
+        bn::sprite_animate_action<5> _kraken_animation;
         bn::fixed _recommended_coin_speed(mj::difficulty_level difficulty);
         bn::fixed _recommended_spawn_speed(mj::difficulty_level difficulty);
         int _recommended_target_count(mj::difficulty_level difficulty);
-        int coin_hit_count;
-        int completed_games_global;
-        int game_timer;
-        int animation_timer;
-        bool coin_target_reached;
+        int _coin_hit_count;
+        int _completed_games_global;
+        int _game_timer;
+        int _animation_timer;
+        bool _coin_target_reached;
     };
 }
