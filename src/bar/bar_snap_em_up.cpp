@@ -11,10 +11,10 @@
 // Microjam credits to be displayed from this microgame
 namespace
 {
-   constexpr bn::string_view code_credits[] = {"TheArticWinter, crex424"};
-   constexpr bn::string_view graphics_credits[] = {"crex424"};
-   constexpr bn::string_view sfx_credits[] = {""};
-   constexpr bn::string_view music_credits[] = {""};
+   constexpr bn::string_view code_credits[] = {"TheArcticWinter, crex424"};
+   constexpr bn::string_view graphics_credits[] = {"TheArcticWinter", "crex424"};
+   constexpr bn::string_view sfx_credits[] = {"Luke.RUSTLTD"};
+   constexpr bn::string_view music_credits[] = {"emanresU"};
 }
 
 // Macros used to add game to game list
@@ -56,7 +56,6 @@ namespace bar
          _kraken(bn::sprite_items::bar_kraken.create_sprite(0, FLOOR - 15)),
          _lb(bn::sprite_items::bar_lb.create_sprite(-32, 20 + 15)),
          _rb(bn::sprite_items::bar_rb.create_sprite(32, 20 + 15)),
-
          rng(data.random),
          kraken_animation(bn::create_sprite_animate_action_forever(_kraken, 10, bn::sprite_items::bar_kraken.tiles_item(), 0, 1, 2, 1, 0))
    {
