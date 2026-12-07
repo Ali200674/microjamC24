@@ -17,8 +17,8 @@ namespace
 {
     constexpr bn::string_view code_credits[] = { "Brook Carter", "Cristian Rosas B." };
     constexpr bn::string_view graphics_credits[] = { "Brook Carter", "Cristian Rosas B." };
-    constexpr bn::string_view sfx_credits[] = {"Brook Carter", "Cristian Rosas B."};
-    constexpr bn::string_view music_credits[] = {"Brook Carter", "Cristian Rosas B."};
+    constexpr bn::string_view sfx_credits[] = {"BMacZero"};
+    constexpr bn::string_view music_credits[] = {"MintoDog"};
 }
 
 // Macros used to add game to game list
@@ -54,10 +54,6 @@ namespace bnc
             data.random.get_unbiased_fixed(MIN_Y, MAX_Y),
             WHALE_SPEED));
 
-            // TODO: 
-            // If whales are too close, relocate them
-            // As of now, this if statement breaks the game
-            // Not sure where I went wrong and need feedback
             if(_whale_vector[i].is_too_close(_squid)) {
                 BN_LOG("whale too close");
                 _whale_vector.pop_back();

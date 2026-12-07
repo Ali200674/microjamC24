@@ -76,7 +76,7 @@ namespace bnc {
         Squid _squid;
 
         //whale vector
-        static constexpr int MAX_WHALES = 9;
+        static constexpr int MAX_WHALES = 5;
 
         static constexpr int MAX_BUBBLES = 6;
 
