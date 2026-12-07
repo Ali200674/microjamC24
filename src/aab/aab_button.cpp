@@ -8,6 +8,8 @@ namespace aab
         _sprite(bn::sprite_items::aab_button.create_sprite(starting_position)),
         _animate(bn::create_sprite_animate_action_forever(_sprite, 16, bn::sprite_items::aab_button.tiles_item(), 0, 1))
     {
+        //make it x2 size to be easier to see.
+        _sprite.set_scale(2);
     }
 
     void Button::update(bn::fixed swimmer_x)
