@@ -3,6 +3,7 @@
 #include <bn_random.h>
 #include <bn_camera_ptr.h>
 #include "bn_sprite_items_aab_explosion.h"
+#include "bn_sound_items.h"
 
 namespace aab
 {
@@ -90,6 +91,8 @@ namespace aab
                 _swimmer.x() > sprite.x() - _collison_radius && _swimmer.x() < sprite.x() + _collison_radius &&
                 _swimmer.y() > sprite.y() - _collison_radius && _swimmer.y() < sprite.y() + _collison_radius)
             {
+                bn::sound_items::aab_explosion.play();
+                
                 //switch to explosion sprite
                 sprite.set_item(bn::sprite_items::aab_explosion, 0);
                 //point to sprite

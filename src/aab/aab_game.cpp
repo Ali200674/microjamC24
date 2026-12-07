@@ -5,20 +5,21 @@
 #include "bn_sprite_items_aab_log.h"
 #include "bn_sprite_items_aab_rock.h"
 
+#include "bn_sound_items.h"
+#include "bn_sound_item.h"
+
 // String arrays for the credits can go in an anonymous namespace
 namespace
 {
     constexpr bn::string_view code_credits[] = {"Basil Paija Pun", "Arshdeep Singh"};
     constexpr bn::string_view graphics_credits[] = {"Basil Paija Pun", "Arshdeep Singh"};
-    constexpr bn::string_view sfx_credits[] = {""};
-    constexpr bn::string_view music_credits[] = {""};
+    constexpr bn::string_view sfx_credits[] = {"Luke.RUSTLTD"};
+    constexpr bn::string_view music_credits[] = {"Zane Little Music"};
 
     constexpr bn::fixed_point dolphin_start_pos = {-100, -20};
     constexpr bn::fixed_point swimmer_start_pos = {-120, 30};
     constexpr bn::fixed_point obstacle_start_pos = {0, 35};
-    constexpr bn::fixed_point button_start_pos = {-120,-50};
-    constexpr int min_victory_x = 150;
-    
+    constexpr bn::fixed_point button_start_pos = {0,-60};    
 }
 
 // Macros used to add game to game list
@@ -48,6 +49,9 @@ namespace aab
                                                                                                            _camera(bn::camera_ptr::create(0, 0)),
                                                                                                            _slow_timer(0)
     {
+        //play bg music!
+        play_sound(bn::sound_items::aab_bg_music, completed_games, data);
+
         //Attach camera to spites once upon creation
         _dolphin.set_camera(_camera);
         _swimmer.set_camera(_camera);
@@ -60,11 +64,10 @@ namespace aab
      * The instructions given to the player at the beginning of the microgame.
      *
      * Must be <= 16 characters long
-     * TODO: POSSIBLY ADDING NEW SPRITES FROM WAVE 7
      */
     bn::string<16> aab_game::title() const
     {
-        return "Mash A to Swim!";
+        return "Beat the Dolphin";
     }
 
     //the more games the player has completed, the more obstacles that will spawn.
@@ -120,7 +123,7 @@ namespace aab
         _camera.set_position(_swimmer.x(), 0);
 
         // Creates a game result indicating whether the game is finished and whether the title should be hidden early
-        mj::game_result result(victory(), false);
+        mj::game_result result(victory(), true);
         return result;
     }
     
@@ -132,7 +135,15 @@ namespace aab
      */
     bool aab_game::victory() const
     {
-        return _swimmer.x() > _dolphin.x() && (_swimmer.x() > _finish_line_x);
+        //returns true if swimmer outswam the dolphin and crossed the finish line
+        if(_swimmer.x() > _dolphin.x() && (_swimmer.x() > _finish_line_x)){
+            return true;
+        }
+        else if (_swimmer.x() < _dolphin.x() && (_dolphin.x() > _finish_line_x)){
+            return false;
+        }
+        //any other edge case like ties, just return false.
+        return false;
     }
 
     /**
