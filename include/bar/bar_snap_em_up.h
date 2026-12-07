@@ -5,16 +5,17 @@
 #include <bn_sprite_animate_actions.h>
 
 
-#include "mj/mj_game.h"
-#include "bar/bar_player.h"
-#include "bar/bar_coin.h"
-#include "bar/bar_create_bounding_box.h"
-#include "bar/bar_spawn_coin.h"
+#include "mj_game.h"
+#include "bar_player.h"
+#include "bar_coin.h"
+#include "bar_create_bounding_box.h"
+#include "bar_spawn_coin.h"
 #include "bar_constants.h"
 #include "bn_sprite_items_bar_kraken.h"
 #include "bn_sprite_items_bar_lb.h"
 #include "bn_sprite_items_bar_rb.h"
-
+#include "bn_regular_bg_items_bar_ocean.h"
+#include "bn_sound_items.h"
 
 
 
@@ -52,7 +53,7 @@ namespace bar
         int _game_timer;
         int _animation_timer;
         int _completed_games_global;
-        
+
         bn::fixed _recommended_coin_speed(mj::difficulty_level difficulty);
         bn::fixed _recommended_spawn_speed(mj::difficulty_level difficulty);
         int _recommended_target_count(mj::difficulty_level difficulty);

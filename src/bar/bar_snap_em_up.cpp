@@ -1,8 +1,5 @@
 #include "bar_snap_em_up.h"
-#include "mj/mj_game_list.h"
-
-#include "bn_regular_bg_items_bar_ocean.h"
-#include "bn_sound_items.h"
+#include "mj_game_list.h"
 
 // Macros defined as constant variables for very specific coordinates of the screen
 #define FLOOR (80 - 16)
@@ -191,6 +188,8 @@ namespace bar
             _coins.erase(_coins.begin() + i); // Deletes sprite from vector regardless of position
             _coin_hit_count++;
 
+            // Chooses a random number between 1 and 10
+            // Preferred over if-else statements for performance
             switch (_rng.get_unbiased_int(1, 11))
             {
             case 1:

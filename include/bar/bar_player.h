@@ -1,9 +1,7 @@
 #pragma once
-#include <bn_display.h>
-#include <bn_fixed.h>
+
 #include <bn_sprite_animate_actions.h>
 #include <bn_sprite_ptr.h>
-#include <bn_vector.h>
 #include <bn_rect.h>
 #include <bn_keypad.h>
 
