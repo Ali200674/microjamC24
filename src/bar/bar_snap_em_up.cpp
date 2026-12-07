@@ -62,15 +62,13 @@ namespace bar
          _lb(bn::sprite_items::bar_lb.create_sprite(position_left, instruction_y_position)),
          _rb(bn::sprite_items::bar_rb.create_sprite(position_right, instruction_y_position)),
          _rng(data.random),
-         _kraken_animation(bn::create_sprite_animate_action_forever(_kraken, 10, bn::sprite_items::bar_kraken.tiles_item(), 0, 1, 2, 1, 0))
+         _kraken_animation(bn::create_sprite_animate_action_forever(_kraken, 10, bn::sprite_items::bar_kraken.tiles_item(), 0, 1, 2, 1, 0)),
+         _coin_hit_count(0),
+         _coin_target_reached(false),
+         _game_timer(0),
+         _animation_timer(0),
+         _completed_games_global(completed_games)
    {
-      // Primitive member data types initialized inside constructor
-      _game_timer = 0;
-      _animation_timer = 0;
-      _coin_hit_count = 0;
-      _coin_target_reached = false;
-      _completed_games_global = completed_games;
-
       // Two player sprites are created and placed inside a vector
       // Using a vector opens up the possibility of adding more sprites in the future for
       // increased difficulty.
@@ -174,7 +172,7 @@ namespace bar
             _animation_timer++;
          }
 
-         // Player animation is 9 frames long. When 18 frames has passed,
+         // Player animation is 9 frames long. When 9 frames has passed,
          // we stop updating the player sprite's animation frames.
          if (_animation_timer >= 9)
          {
