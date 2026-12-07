@@ -27,10 +27,15 @@ MJ_GAME_LIST_ADD_SFX_CREDITS(sfx_credits)
 // Start of microgame
 namespace bar
 {
-   // Position variables for both tracks
-   // Used by player sprites and coin sprites for alignment
+   // X position variables for both tracks
+   // Used by player sprites, coin sprites, and button instruction sprites for horizontal alignment
    static constexpr bn::fixed position_left = -32;
    static constexpr bn::fixed position_right = 32;
+
+   // Y position variables
+   // Used by instruction sprites and krakaen sprite for vertical alignment
+   static constexpr bn::fixed kraken_y_position = FLOOR - 15;
+   static constexpr bn::fixed instruction_y_position = 35;
 
    // Defines attributes of player
    // player_position_y defines the vertical static position of both player sprites
@@ -53,9 +58,9 @@ namespace bar
          _player_arms(),
          _coins(),
          _background(bn::regular_bg_items::bar_ocean.create_bg()),
-         _kraken(bn::sprite_items::bar_kraken.create_sprite(0, FLOOR - 15)),
-         _lb(bn::sprite_items::bar_lb.create_sprite(-32, 20 + 15)),
-         _rb(bn::sprite_items::bar_rb.create_sprite(32, 20 + 15)),
+         _kraken(bn::sprite_items::bar_kraken.create_sprite(0, kraken_y_position)),
+         _lb(bn::sprite_items::bar_lb.create_sprite(position_left, instruction_y_position)),
+         _rb(bn::sprite_items::bar_rb.create_sprite(position_right, instruction_y_position)),
          rng(data.random),
          kraken_animation(bn::create_sprite_animate_action_forever(_kraken, 10, bn::sprite_items::bar_kraken.tiles_item(), 0, 1, 2, 1, 0))
    {
