@@ -16,6 +16,7 @@ namespace
     constexpr bn::fixed_point dolphin_start_pos = {-100, -20};
     constexpr bn::fixed_point swimmer_start_pos = {-120, 30};
     constexpr bn::fixed_point obstacle_start_pos = {0, 35};
+    constexpr bn::fixed_point button_start_pos = {-120,-50};
     constexpr int min_victory_x = 150;
     
 }
@@ -42,6 +43,7 @@ namespace aab
                                                                                                            _dolphin(Dolphin({dolphin_start_pos}, recommended_dolphin_speed(recommended_difficulty_level(completed_games, data)))),
                                                                                                            _swimmer(Swimmer({swimmer_start_pos})),
                                                                                                            _obstacle(Obstacle(bn::sprite_items::aab_log, bn::sprite_items::aab_rock, obstacle_amount(recommended_difficulty_level(completed_games, data)), data.random)),
+                                                                                                           _button(Button({button_start_pos})),
                                                                                                            _background(bn::regular_bg_items::aab_oceanbg.create_bg()),
                                                                                                            _camera(bn::camera_ptr::create(0, 0)),
                                                                                                            _slow_timer(0)
@@ -49,15 +51,16 @@ namespace aab
         //Attach camera to spites once upon creation
         _dolphin.set_camera(_camera);
         _swimmer.set_camera(_camera);
+        _swimmer.arrows_set_camera(_camera);
         _background.set_camera(_camera);
         _obstacle.set_camera(_camera);
+        _button.set_camera(_camera);
     }
-
     /**
      * The instructions given to the player at the beginning of the microgame.
      *
      * Must be <= 16 characters long
-     * TODO: SWITCH TITLE & FIND A BETTER WAY TO SHOW MOVEMENT. POSSIBLY ADDING NEW SPRITES FROM WAVE 7
+     * TODO: POSSIBLY ADDING NEW SPRITES FROM WAVE 7
      */
     bn::string<16> aab_game::title() const
     {
@@ -65,22 +68,23 @@ namespace aab
     }
 
     //the more games the player has completed, the more obstacles that will spawn.
-    int aab_game::obstacle_amount(mj::difficulty_level difficulty) {
-    if(difficulty == mj::difficulty_level::EASY) {
+    int aab_game::obstacle_amount(mj::difficulty_level difficulty) 
+    {
+        if(difficulty == mj::difficulty_level::EASY) {
         return 1;
     } else if (difficulty == mj::difficulty_level::NORMAL) {
         return 3;
     } 
-    return 8;
+    return 4;
     }
 
     bn::fixed aab_game::recommended_dolphin_speed(mj::difficulty_level difficulty) {
     if(difficulty == mj::difficulty_level::EASY) {
-        return 0.6;
+        return _easy_dolphin_speed;
     } else if (difficulty == mj::difficulty_level::NORMAL) {
-        return 1;
+        return _normal_dolphin_speed;
     } 
-    return 2;
+    return _hard_dolphin_speed;
     }
 
     /**
@@ -109,6 +113,7 @@ namespace aab
         // add in dolphin
         _dolphin.update();
         _swimmer.update();
+        _button.update(_swimmer.x());
         _obstacle.update(_swimmer, _slow_timer);
 
         // updating camera
@@ -118,6 +123,7 @@ namespace aab
         mj::game_result result(victory(), false);
         return result;
     }
+    
 
     /**
      * Returns whether the player has won the microgame.
@@ -126,7 +132,7 @@ namespace aab
      */
     bool aab_game::victory() const
     {
-        return _swimmer.x() > _dolphin.x() && (_swimmer.x() > min_victory_x);
+        return _swimmer.x() > _dolphin.x() && (_swimmer.x() > _finish_line_x);
     }
 
     /**

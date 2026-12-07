@@ -7,8 +7,7 @@
 #include "aab/aab_dolphin.h"
 #include "aab/aab_swimmer.h"
 #include "aab/aab_obstacle.h"
-
-#include "bn_camera_ptr.h"
+#include "aab/aab_button.h"
 
 namespace aab
 {
@@ -81,8 +80,14 @@ namespace aab
         Dolphin _dolphin;
         Swimmer _swimmer;
         Obstacle _obstacle;
+        Button _button;
         bn::regular_bg_ptr _background;
         bn::camera_ptr _camera;
         int _slow_timer;
+        
+        static constexpr bn::fixed _easy_dolphin_speed = 0.5;
+        static constexpr bn::fixed _normal_dolphin_speed = 0.7;
+        static constexpr bn::fixed _hard_dolphin_speed = 0.95;
+        static constexpr int _finish_line_x =150;
     };
 }
