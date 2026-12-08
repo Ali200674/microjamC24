@@ -8,9 +8,9 @@ namespace
 {
     // names that show up in the credits for each part of the game
     constexpr bn::string_view code_credits[] = {"Ali", "Alex"};
-    constexpr bn::string_view graphics_credits[] = {""};
-    constexpr bn::string_view sfx_credits[] = {""};
-    constexpr bn::string_view music_credits[] = {""};
+    constexpr bn::string_view graphics_credits[] = {"Ali", "Alex"};
+    constexpr bn::string_view sfx_credits[] = {"fvcalderan", "jasinski"};
+    constexpr bn::string_view music_credits[] = {"MNDV.ecb", };
 }
 
 // these add our game to the microgame list so the main game can find it
