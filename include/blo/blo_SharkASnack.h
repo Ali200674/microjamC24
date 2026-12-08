@@ -4,6 +4,8 @@
 #define blo_SharkASnack_H
 
 #include "mj/mj_game.h"
+#include <bn_regular_bg_ptr.h>
+#include <bn_sprite_ptr.h>
 
 #include "blo/blo_player.h"
 #include "blo/blo_shark.h"
@@ -36,6 +38,7 @@ namespace blo
         /**
          * If the dificulty is normal or above the shark gains a fakeout
          */
+        bool _seal_fakeout(mj::difficulty_level difficulty, const mj::game_data &data);
         static bool _fakeout_for(mj::difficulty_level difficulty);
 
         /**
@@ -61,7 +64,7 @@ namespace blo
 
         /**
          * Called repeatedly as the game fades into view.
-         *
+         *"bn_regular_bg_items_blo_ocean_bg.h"
          * @param data shared information, such as a rng and number of frames left in the microgame
          */
         void fade_in(const mj::game_data &data) override;
@@ -76,6 +79,7 @@ namespace blo
     private:
         player _player;
         shark _shark;
+        bn::regular_bg_ptr _background;
     };
 }
 
