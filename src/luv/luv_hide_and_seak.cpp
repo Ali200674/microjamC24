@@ -9,8 +9,8 @@ namespace
 {
     constexpr bn::string_view code_credits[] = {"Corey Brown", "Russell Fisher"};
     constexpr bn::string_view graphics_credits[] = {"Corey Brown", "Russell Fisher"};
-    constexpr bn::string_view sfx_credits[] = {"Pleasing bell effect by Spring Spring"};
-    constexpr bn::string_view music_credits[] = {"Napping on a Cloud by chongusbongus"};
+    constexpr bn::string_view sfx_credits[] = {"Spring Spring"};
+    constexpr bn::string_view music_credits[] = {"Chongusbongus"};
 }
 
 // Macros used to add game to game list
@@ -70,7 +70,7 @@ namespace luv
                 return mj::game_result(lose, false);
             }
         }
-        
+
         timer++;
         if (timer == MAX_TIMER)
         {
@@ -78,7 +78,7 @@ namespace luv
         }
 
         if(reached_safety(_player, _anemone)){
-            bn::sound_items::luv_ding.play(1);
+            bn::sound_items::luv_ding.play(1.5);
         }
 
         return result;
